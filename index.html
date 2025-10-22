@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Code Syntax Highlighter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+
+    <div class="hero">
+      <h1 class="title">Mini Code Syntax Highlighter</h1>
+      <p class="subtitle">A lightweight, dependency-free syntax highlighter for small code snippets.</p>
+    </div>
+
+    <div class="cards-container">
+      <div class="card samples-card">
+        <div>
+          <h3>JavaScript</h3>
+          <pre data-lang="javascript"><code>// Simple debounce
+function debounce(fn, wait) {
+  let t;
+  return function(...args) {
+    clearTimeout(t);
+    t = setTimeout(() => fn.apply(this, args), wait);
+  };
+}
+const pi = 3.14159;
+console.log('debounce ready', pi);</code></pre>
+        </div>
+
+        <div>
+          <h3>Python</h3>
+          <pre data-lang="python"><code># Fibonacci
+def fib(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+
+print(fib(10))</code></pre>
+        </div>
+
+        <div>
+          <h3>HTML</h3>
+          <pre data-lang="html"><code>&lt;!-- Simple snippet --&gt;
+&lt;div class="note"&gt;
+  &lt;h4&gt;Preview&lt;/h4&gt;
+  &lt;p&gt;Hello, &lt;strong&gt;world&lt;/strong&gt;!&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </div>
+
+      <div class="card render-demo-card">
+        <h3>Highlight your code:</h3>
+        <p class="subtitle">Paste code below, choose a language, and click <strong>Highlight</strong>. The highlighted rendered preview will appear.</p>
+        <div class="controls-column">
+          <textarea id="userCode" rows="8" placeholder="Paste your code here..."></textarea>
+          <div class="controls-row">
+            <select id="userLang">
+              <option value="javascript">JavaScript</option>
+              <option value="python">Python</option>
+              <option value="html">HTML</option>
+            </select>
+            <button id="doHighlight">Highlight</button>
+          </div>
+          <label for="renderedPreview">Rendered Preview:</label>
+          <div id="renderedPreview" class="render-preview"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="script.js" defer></script>
+
+  <script>
+    // wire up interactive demo
+    document.addEventListener('DOMContentLoaded', () => {
+      const ta = document.getElementById('userCode');
+      const lang = document.getElementById('userLang');
+      const btn = document.getElementById('doHighlight');
+      const preview = document.getElementById('renderedPreview');
+
+      btn.addEventListener('click', () => {
+        const code = ta.value || '';
+        const l = lang.value || 'javascript';
+        const html = window.minish.highlightString(code, l);
+        preview.innerHTML = html;
+      });
+    });
+  </script>
+  
+</body>
+</html>
